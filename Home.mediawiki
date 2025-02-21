@@ -1,0 +1,45 @@
+Welcome to the Voice_Recorder wiki!
+Introduction
+This guide will help you create a simple voice recorder using Python. We'll use the sounddevice library to record audio and scipy.io.wavfile and wavio libraries to save the recorded audio.
+
+Prerequisites
+Before you begin, make sure you have the following libraries installed:
+
+sounddevice
+
+**scipy**__
+
+**wavio*** 
+***
+
+
+Explanation
+Importing Libraries:
+
+import sounddevice as sd: Import the sounddevice library for recording audio.
+
+from scipy.io.wavfile import write: Import the write function from scipy.io.wavfile to save the audio data.
+
+import wavio as wv: Import the wavio library to save the audio data.
+
+Setting Parameters:
+
+freq = 44100: Set the sampling frequency to 44,100 Hz.
+
+duration = 7: Set the recording duration to 7 seconds.
+
+Recording Audio:
+
+recording = sd.rec(int(duration * freq), samplerate=freq, channels=1): Start recording audio with the specified duration and frequency in mono (single channel).
+
+sd.wait(): Wait until the recording is finished.
+
+Saving the Recording:
+
+write("recording-gfg.wav", freq, recording): Save the recorded audio data to a file named recording-gfg.wav.
+
+wv.write("recording-gfg-1.wav", recording, freq, sampwidth=2): Save the recorded audio data to another file named recording-gfg-1.wav with a sample width of 2 bytes (16 bits).
+
+Conclusion
+This script provides a simple way to record and save audio using Python. You can adjust the sampling frequency and duration to suit your needs. Feel free to explore the documentation of sounddevice, scipy.io.wavfile, and wavio for more advanced features.****
+1. 
